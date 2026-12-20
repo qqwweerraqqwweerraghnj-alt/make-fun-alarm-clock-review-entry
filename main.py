@@ -16,6 +16,8 @@ REVIEW = (
 
 
 def main() -> None:
+    # Gate guard: one line only, 1-140 characters, no stray whitespace.
+    assert REVIEW == REVIEW.strip() and "\n" not in REVIEW
     assert 1 <= len(REVIEW) <= 140, len(REVIEW)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
